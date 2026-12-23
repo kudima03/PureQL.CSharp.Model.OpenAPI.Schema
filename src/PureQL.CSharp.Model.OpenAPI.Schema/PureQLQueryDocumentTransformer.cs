@@ -390,18 +390,14 @@ public sealed record PureQLQueryDocumentTransformer : IOpenApiDocumentTransforme
     // ("add.decimal@row" → "add.decimal_row").
     private static string ToComponentName(string path)
     {
-        return string.Create(
-            path.Length,
-            path,
-            static (span, source) =>
+        return string.Create(path.Length, path, static (span, source) =>
+        {
+            for (int i = 0; i < source.Length; i++)
             {
-                for (int i = 0; i < source.Length; i++)
-                {
-                    char c = source[i];
-                    span[i] =
-                        char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_' ? c : '_';
-                }
+                char c = source[i];
+                span[i] =
+                    char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_' ? c : '_';
             }
-        );
+        });
     }
 }
