@@ -43,9 +43,8 @@ public sealed partial record SpecificationTests
     {
         OpenApiDocument document = await TransformedDocument();
 
-        Assert.All(
-            document.Components!.Schemas!.Keys,
-            name => Assert.Matches(ComponentName(), name)
+        Assert.All(document.Components!.Schemas!.Keys, name =>
+            Assert.Matches(ComponentName(), name)
         );
     }
 
